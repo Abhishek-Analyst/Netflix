@@ -24,3 +24,29 @@ Recommendation system built for **Cult Open Projects 2026** on the [Netflix Priz
 - **Explainability:** item-item similarities give a "because you loved X" reason per recommendation.
 
 ## Repository
+├── dashboard/    Netflix-styled Streamlit app + pre-exported artifacts
+
+├── reports/      technical report, slide deck, metrics.json, figures
+
+├── src/          modular pipeline (data, models, evaluate, run_pipeline, recommend)
+
+├── netflix_recsys_project.ipynb   end-to-end Colab notebook
+
+└── requirements.txt
+
+## Reproduce
+
+```bash
+pip install -r requirements.txt
+python -m src.data          # download -> parse -> temporal split
+python -m src.run_pipeline  # trains all models, writes reports/metrics.json
+```
+
+## Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+Runs on pre-exported artifacts — no dataset download needed. Optional movie posters: add a free TMDB key to `.streamlit/secrets.toml` as `TMDB_API_KEY = "..."`.
+
+Seeded (42) and reproducible end-to-end. Colab T4: ~2 min/epoch for MF.
