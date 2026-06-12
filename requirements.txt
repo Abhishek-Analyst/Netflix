@@ -1,2 +1,7 @@
-streamlit
-requests
+numpy
+pandas
+pyarrow
+scipy
+matplotlib
+torch
+kagglehub
