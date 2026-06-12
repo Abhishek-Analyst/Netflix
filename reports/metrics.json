@@ -1,0 +1,17 @@
+{
+  "split": "per-user temporal, last 20% capped at 10",
+  "relevance": "rating >= 3.5",
+  "candidate_pool": "movies with >= 50 train ratings, train items masked",
+  "blend_alpha": 0.8,
+  "RMSE": {
+    "bias_baseline": 0.9342,
+    "item_cf": 0.9016,
+    "matrix_factorization": 0.9009
+  },
+  "MAP@10_heldout": {
+    "popularity": 0.038,
+    "item_cf": 0.0079,
+    "mf_pure": 0.0047,
+    "mf_pop_blend": 0.0576
+  }
+}
